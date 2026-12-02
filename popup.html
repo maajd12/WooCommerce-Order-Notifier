@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WooCommerce Orders</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0; width: 360px;
+      background: #fff; color: #1d2327;
+      font-size: 13px;
+    }
+    header {
+      display: flex; align-items: center; gap: 8px; justify-content: space-between;
+      padding: 12px 14px; border-bottom: 1px solid #e2e2e4;
+      background: #f9f9fa;
+    }
+    header h1 { font-size: 14px; margin: 0; font-weight: 700; }
+    .store { color: #646970; font-size: 11px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    header .actions { display: flex; gap: 6px; }
+    button {
+      border: 1px solid #dcdcde; background: #fff; color: #1d2327;
+      border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer;
+    }
+    button:hover { background: #f0f0f1; }
+    button.icon { width: 28px; height: 26px; padding: 0; font-size: 13px; }
+    .meta-card {
+      margin: 10px 14px; padding: 10px 12px;
+      background: #f7f7f8; border: 1px solid #e8e8ea; border-radius: 8px;
+      font-size: 12px; color: #50575e; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px;
+    }
+    .meta-card .pulse { color: #1a7f37; font-weight: 600; }
+    .meta-card .pulse.on { animation: blink 1.4s infinite; }
+    @keyframes blink { 50% { opacity: 0.35; } }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; letter-spacing: .3px; color: #fff;
+    }
+    .badge.new { background: #d1242f; margin-left: 6px; }
+    ul.orders { list-style: none; margin: 0; padding: 0 14px 14px; max-height: 380px; overflow-y: auto; }
+    li.order {
+      border: 1px solid #e8e8ea; border-radius: 8px; padding: 10px 12px;
+      margin-top: 8px; cursor: pointer; transition: background .15s;
+    }
+    li.order:hover { background: #f7f8fa; }
+    .o-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .o-num { font-weight: 700; font-size: 13px; }
+    .o-status { display: flex; align-items: center; gap: 6px; }
+    .o-customer { margin-top: 4px; color: #3c434a; font-size: 12px; }
+    .o-meta { margin-top: 6px; color: #787c82; font-size: 11px; display: flex; justify-content: space-between; }
+    .st { font-weight: 700; }
+    .st-pending { color: #b26e00; }
+    .st-processing { color: #2271b1; }
+    .st-on-hold { color: #996800; }
+    .st-completed { color: #1a7f37; }
+    .st-refunded { color: #50575e; }
+    .st-cancelled, .st-failed { color: #d1242f; }
+    .st-draft, .st-trash { color: #8c8f94; }
+    .empty { padding: 30px 20px; text-align: center; color: #646970; }
+    .empty .big { font-size: 26px; margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid #e2e2e4; padding: 8px 14px;
+      display: flex; justify-content: space-between; font-size: 11px; color: #646970;
+    }
+    footer a { color: #2196f3; cursor: pointer; text-decoration: none; }
+    .updated { color: #787c82; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>WooCommerce Orders</h1>
+      <div class="store" id="storeName">Not configured</div>
+    </div>
+    <div class="actions">
+      <button class="icon" id="refreshBtn" title="Refresh">↻</button>
+      <button class="icon" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <div class="meta-card" id="metaCard" hidden>
+    <span class="pulse">●</span>
+    <span class="status">Polling active</span>
+    <span class="updated" id="updated"></span>
+  </div>
+
+  <ul class="orders" id="ordersList"></ul>
+
+  <div class="empty" id="emptyState">
+    <div class="big">🛒</div>
+    <div id="emptyMsg">Connect your store to see orders.</div>
+  </div>
+
+  <footer>
+    <span>WooCommerce REST API</span>
+    <span class="updated"><a id="testNotifyLink">Test notification</a> · <span id="footerStatus"></span></span>
+  </footer>
+
+  <script src="wc-api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

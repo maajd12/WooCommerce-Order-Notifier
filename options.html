@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WooCommerce Order Notifier — Settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0; padding: 32px;
+      background: #f5f6f8;
+      color: #1d2327;
+    }
+    .card {
+      max-width: 540px; margin: 0 auto;
+      background: #fff; border: 1px solid #dcdcde;
+      border-radius: 10px; padding: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p.sub { color: #646970; margin: 0 0 22px; font-size: 13px; }
+    label { display: block; font-weight: 600; font-size: 13px; margin: 16px 0 6px; }
+    input[type="text"], input[type="password"], input[type="number"] {
+      width: 100%; padding: 9px 10px;
+      border: 1px solid #8c8f94; border-radius: 6px;
+      font-size: 14px; background: #fff; color: inherit;
+    }
+    input:focus { outline: none; border-color: #2196f3; box-shadow: 0 0 0 3px rgba(33,150,243,.2); }
+    .hint { font-weight: 400; color: #787c82; font-size: 12px; margin-top: 5px; }
+    .row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .row input[type="checkbox"] { width: 16px; height: 16px; }
+    .actions { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+    button {
+      padding: 9px 18px; font-size: 14px; font-weight: 600;
+      border-radius: 6px; border: 1px solid #dcdcde; cursor: pointer;
+      background: #f6f7f7; color: #1d2327;
+    }
+    button:hover { background: #f0f0f1; }
+    button.primary { background: #2196f3; border-color: #2196f3; color: #fff; }
+    button.primary:hover { background: #1a8ae0; }
+    #status { margin-top: 16px; font-size: 13px; min-height: 18px; }
+    #status.ok { color: #1a7f37; }
+    #status.err { color: #d1242f; }
+    pre#debug {
+      background: #f0f0f1; border: 1px solid #dcdcde; border-radius: 6px;
+      padding: 10px; font-size: 12px; white-space: pre-wrap; margin-top: 10px;
+    }
+    .sep { border-top: 1px solid #eee; margin: 24px 0 0; }
+    details { margin-top: 18px; font-size: 13px; }
+    details summary { cursor: pointer; color: #2196f3; font-weight: 600; }
+    details ol { padding-left: 20px; color: #50575e; line-height: 1.6; }
+    code { background: #f0f0f1; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>WooCommerce Order Notifier</h1>
+    <p class="sub">Connect to your store and get notified of new orders.</p>
+
+    <label for="storeUrl">Store URL</label>
+    <input type="text" id="storeUrl" placeholder="https://myshop.com / http://localhost:8080/shop" spellcheck="false" />
+    <div class="hint">Your WordPress site URL (no trailing slash, include any subdirectory).</div>
+
+    <label for="consumerKey">Consumer Key</label>
+    <input type="password" id="consumerKey" spellcheck="false" autocomplete="off" />
+
+    <label for="consumerSecret">Consumer Secret</label>
+    <input type="password" id="consumerSecret" spellcheck="false" autocomplete="off" />
+
+    <label for="intervalMinutes">Check for new orders every (minutes)</label>
+    <input type="number" id="intervalMinutes" min="1" max="60" value="5" />
+
+    <div class="row">
+      <input type="checkbox" id="notificationsEnabled" checked />
+      <label for="notificationsEnabled" style="margin:0;font-weight:400;">Show desktop notifications for new orders</label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" id="saveBtn">Save</button>
+      <button type="button" id="testBtn">Test Connection</button>
+      <button type="button" id="testNotifyBtn">Send Test Notification</button>
+    </div>
+
+    <div id="status"></div>
+    <pre id="debug" hidden></pre>
+
+    <div class="sep"></div>
+    <p style="margin-top:18px;font-size:12px;color:#787c82;">
+      If Test Notification doesn't appear: allow notifications for Google Chrome in
+      <b>macOS System Settings → Notifications</b>, and check
+      <b>chrome://settings/content/notifications</b> isn't blocking.
+    </p>
+    <details>
+      <summary>How to get API keys</summary>
+      <ol>
+        <li>In your WordPress admin: <code>WooCommerce → Settings → Advanced → REST API</code>.</li>
+        <li>Click <b>Add key</b>.</li>
+        <li>Description: anything. User: a shop manager. Permissions: <b>Read</b> is enough.</li>
+        <li>Copy the <b>Consumer key</b> and <b>Consumer secret</b> into this page and save.</li>
+      </ol>
+    </details>
+  </div>
+
+  <script src="wc-api.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
