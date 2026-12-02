@@ -123,3 +123,12 @@ icons/           Extension icons
 ## Privacy
 
 Your API keys and settings are stored only in the browser's local extension storage (`chrome.storage.local`). The extension communicates solely with the Store URL you configure and sends no data to any third party.
+
+---
+
+## Author
+
+**Majd Matar**
+
+- LinkedIn: [linkedin.com/in/maaajd5](https://www.linkedin.com/in/maaajd5)
+- Repository: [github.com/maajd12/WooCommerce-Order-Notifier](https://github.com/maajd12/WooCommerce-Order-Notifier)
