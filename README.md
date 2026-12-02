@@ -131,4 +131,5 @@ Your API keys and settings are stored only in the browser's local extension stor
 **Majd Matar**
 
 - LinkedIn: [linkedin.com/in/maaajd5](https://www.linkedin.com/in/maaajd5)
+- Email: [maaajd5@gmail.com](mailto:maaajd5@gmail.com)
 - Repository: [github.com/maajd12/WooCommerce-Order-Notifier](https://github.com/maajd12/WooCommerce-Order-Notifier)

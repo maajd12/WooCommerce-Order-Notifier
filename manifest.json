@@ -3,7 +3,7 @@
   "name": "WooCommerce Order Notifier",
   "version": "1.0.0",
   "description": "Connects to your WordPress/WooCommerce store: view the latest orders and get notified when new orders come in.",
-  "author": "Majd Matar",
+  "author": "Majd Matar <maaajd5@gmail.com>",
   "homepage_url": "https://www.linkedin.com/in/maaajd5",
   "permissions": ["storage", "alarms", "notifications"],
   "background": {
